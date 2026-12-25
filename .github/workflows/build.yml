@@ -1,0 +1,21 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+      - run: unzip -q DOOMSDAY_CLIENT_github.zip
+      - run: gradle build
+        working-directory: DOOMSDAY_CLIENT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doomsday-jar
+          path: DOOMSDAY_CLIENT/build/libs/*.jar
